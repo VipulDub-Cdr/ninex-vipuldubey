@@ -75,7 +75,7 @@ export default function CustomCursor() {
       />
       <div
         ref={ringRef}
-        className="fixed top-0 left-0 z-[99998] pointer-events-none rounded-full border-2 border-black dark:border-black"
+        className="fixed top-0 left-0 z-[99998] pointer-events-none rounded-full border-2 border-black"
         style={{ width: 32, height: 32, opacity: 1, willChange: "transform", transition: "width 0.15s, height 0.15s, opacity 0.15s" }}
       />
     </>

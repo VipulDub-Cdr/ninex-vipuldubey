@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
+
 import CustomCursor from "@/components/CustomCursor";
 import PageLoader from "@/components/PageLoader";
 import PromoBar from "@/components/PromoBar";
@@ -18,7 +18,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.className} antialiased min-h-screen`} style={{ backgroundColor: "var(--bg)", color: "var(--fg)" }}>
-        <ThemeProvider>
           <PageLoader />
           <CustomCursor />
           <PromoBar />
@@ -26,7 +25,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="flex flex-col min-h-screen">
             {children}
           </main>
-        </ThemeProvider>
       </body>
     </html>
   );

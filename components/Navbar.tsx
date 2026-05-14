@@ -4,10 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "@/components/ThemeProvider";
 
 export default function Navbar() {
-  const { theme, toggle } = useTheme();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -97,42 +95,7 @@ export default function Navbar() {
               </>
             )}
 
-            {/* ── Divider ── */}
-            <div
-              className="w-px h-4 mx-1"
-              style={{ backgroundColor: "var(--border)" }}
-            />
 
-            {/* ── Theme toggle ── */}
-            <button
-              onClick={toggle}
-              data-hover
-              aria-label="Toggle theme"
-              className="w-8 h-8 rounded-full flex items-center justify-center transition-opacity hover:opacity-50"
-              style={{ color: "var(--fg-muted)" }}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={theme}
-                  initial={{ rotate: -15, opacity: 0, scale: 0.85 }}
-                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                  exit={{ rotate: 15, opacity: 0, scale: 0.85 }}
-                  transition={{ duration: 0.18 }}
-                >
-                  {theme === "light" ? (
-                    // Moon
-                    <svg className="w-[15px] h-[15px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                    </svg>
-                  ) : (
-                    // Sun
-                    <svg className="w-[15px] h-[15px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
-                    </svg>
-                  )}
-                </motion.span>
-              </AnimatePresence>
-            </button>
 
             {/* ── CTA ── */}
             <Link href={isQuiz ? "/" : "/quiz"} data-hover>
