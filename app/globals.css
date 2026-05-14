@@ -2,26 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ── Hide default cursor ─────────────────────────── */
+*, *::before, *::after { cursor: none !important; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── CSS tokens ──────────────────────────────────── */
+:root {
+  --bg:           #ffffff;
+  --bg-2:         #f4f2eb;
+  --fg:           #16191f;
+  --fg-muted:     #3f4350;
+  --border:       #e2e4e9;
+  --surface:      #f8f9fa;
+  /* Marquee band */
+  --marquee-bg:   #16191f;
+  --marquee-text: #ffffff;
+}
+.dark {
+  --bg:           #0d0d0d;
+  --bg-2:         #141414;
+  --fg:           #f0f0f0;
+  --fg-muted:     #8b8b8b;
+  --border:       #2a2a2a;
+  --surface:      #1a1a1a;
+  /* Marquee band */
+  --marquee-bg:   #FF9900;
+  --marquee-text: #16191f;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* ── Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ── Typing cursor ───────────────────────────────── */
+@keyframes blink { 0%,100% { opacity:1 } 50% { opacity:0 } }
+.typing-cursor::after {
+  content: "|";
+  animation: blink 0.8s step-end infinite;
+  margin-left: 1px;
 }
