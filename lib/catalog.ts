@@ -1,7 +1,6 @@
 import { AWSService } from "./types";
 
 export const awsCatalog: AWSService[] = [
-  // Compute
   {
     id: "ec2",
     name: "Amazon EC2",
@@ -57,7 +56,6 @@ export const awsCatalog: AWSService[] = [
     description: "Serverless compute for containers, so you can focus on building applications."
   },
 
-  // Storage
   {
     id: "s3",
     name: "Amazon S3",
@@ -95,7 +93,6 @@ export const awsCatalog: AWSService[] = [
     description: "Serverless, fully elastic file storage so that you can share file data without managing storage capacity and performance."
   },
 
-  // Database
   {
     id: "rds",
     name: "Amazon RDS",
@@ -142,7 +139,6 @@ export const awsCatalog: AWSService[] = [
     description: "Fast, simple, cost-effective data warehousing service that makes it simple to analyze all your data."
   },
 
-  // AI / ML
   {
     id: "sagemaker",
     name: "Amazon SageMaker",
@@ -171,7 +167,6 @@ export const awsCatalog: AWSService[] = [
     description: "Automate your image and video analysis with machine learning."
   },
 
-  // Security
   {
     id: "iam",
     name: "AWS IAM",
@@ -209,7 +204,6 @@ export const awsCatalog: AWSService[] = [
     description: "Protect your web applications from common web exploits."
   },
 
-  // DevOps
   {
     id: "codepipeline",
     name: "AWS CodePipeline",
@@ -229,7 +223,6 @@ export const awsCatalog: AWSService[] = [
     description: "Tools and services that enable front-end web and mobile developers to build full-stack applications on AWS."
   },
 
-  // Analytics
   {
     id: "kinesis",
     name: "Amazon Kinesis",

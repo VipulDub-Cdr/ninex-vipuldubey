@@ -9,7 +9,6 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
     }
 
-    // Keep prompt lean — no catalog dump needed for question generation
     const systemPrompt = `You are an AWS solutions advisor running an adaptive 10-question quiz to identify which AWS services best match the user's needs.
 
 Rules:

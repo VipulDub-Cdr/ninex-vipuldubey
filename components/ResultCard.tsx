@@ -21,12 +21,10 @@ export default function ResultCard({ recommendation, index }: { recommendation: 
       className="rounded-2xl overflow-hidden flex flex-col shadow-lg border hover:-translate-y-1 hover:shadow-2xl transition-all duration-300"
       style={{ backgroundColor: "var(--bg)", borderColor: "var(--border)" }}
     >
-      {/* Gradient header */}
       <div className={`h-36 w-full bg-gradient-to-br ${gradients[index % gradients.length]} relative overflow-hidden flex items-end p-5`}>
         <div className="absolute top-[-20%] right-[-10%] w-28 h-28 rounded-full bg-white/15 blur-xl" />
         <h3 className="text-xl font-bold text-white z-10 drop-shadow">{recommendation.serviceName}</h3>
 
-        {/* Score ring floating at bottom-right */}
         <div className="absolute bottom-[-18px] right-5 bg-[var(--bg)] rounded-full p-1 shadow-md border border-[var(--border)]">
           <div className="relative w-10 h-10 flex items-center justify-center">
             <svg className="w-full h-full -rotate-90" viewBox="0 0 48 48">
@@ -46,7 +44,6 @@ export default function ResultCard({ recommendation, index }: { recommendation: 
         </div>
       </div>
 
-      {/* Content */}
       <div className="p-5 pt-7 flex flex-col flex-grow">
         <p className="text-[10px] font-bold tracking-widest uppercase mb-2" style={{ color: "var(--fg-muted)" }}>Why it fits</p>
         <p className="text-sm leading-relaxed mb-5 font-medium" style={{ color: "var(--fg-muted)" }}>{recommendation.whyItFits}</p>

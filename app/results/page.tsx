@@ -38,7 +38,6 @@ export default function ResultsPage() {
     <div className="min-h-screen pb-24 pt-28" style={{ backgroundColor: "var(--bg)" }}>
       <div className="max-w-6xl mx-auto px-4 md:px-8">
 
-        {/* ── Skeleton ──────────────────────────────── */}
         {isLoading && (
           <div className="animate-pulse">
             <div className="flex flex-col items-center mb-14 gap-4">
@@ -62,7 +61,6 @@ export default function ResultsPage() {
           </div>
         )}
 
-        {/* ── Error ──────────────────────────────────── */}
         {error && !isLoading && (
           <div className="flex items-center justify-center min-h-[60vh]">
             <div className="rounded-2xl p-10 border shadow-xl max-w-sm w-full text-center" style={{ backgroundColor: "var(--bg)", borderColor: "var(--border)" }}>
@@ -79,7 +77,6 @@ export default function ResultsPage() {
           </div>
         )}
 
-        {/* ── Results ────────────────────────────────── */}
         {!isLoading && !error && data && (
           <>
             <motion.div

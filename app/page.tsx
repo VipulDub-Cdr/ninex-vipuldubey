@@ -5,7 +5,6 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import Marquee from "@/components/Marquee";
 
-// ── Typing Effect ─────────────────────────────────────────────────────────────
 function useTypingEffect(phrases: string[], speed = 65, pause = 2000) {
   const [display, setDisplay] = useState("");
   const [phraseIdx, setPhraseIdx] = useState(0);
@@ -35,9 +34,7 @@ function useTypingEffect(phrases: string[], speed = 65, pause = 2000) {
   return display;
 }
 
-// Removed ParallaxY as it is currently unused
 
-// ── Scroll-triggered fade-in ──────────────────────────────────────────────────
 function FadeIn({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
@@ -52,7 +49,6 @@ function FadeIn({ children, delay = 0, className = "" }: { children: React.React
   );
 }
 
-// ── Stats ─────────────────────────────────────────────────────────────────────
 const stats = [
   { value: "200+", label: "AWS Services" },
   { value: "99.99%", label: "Uptime SLA" },
@@ -60,7 +56,6 @@ const stats = [
   { value: "20 yrs", label: "Innovation" },
 ];
 
-// ── News Card ─────────────────────────────────────────────────────────────────
 function NewsCard({ tag, title, desc, gradient, decorative, delay = 0 }: {
   tag: string; title: string; desc: string;
   gradient: string; decorative?: React.ReactNode; delay?: number;
@@ -86,12 +81,10 @@ function NewsCard({ tag, title, desc, gradient, decorative, delay = 0 }: {
   );
 }
 
-// ── Main ──────────────────────────────────────────────────────────────────────
 export default function Home() {
   const pageRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: pageRef });
 
-  // Parallax on hero elements
   const heroY = useTransform(scrollYProgress, [0, 0.3], [0, -70]);
   const heroOp = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
   const cube1Y = useTransform(scrollYProgress, [0, 0.3], [0, -110]);
@@ -104,7 +97,6 @@ export default function Home() {
   return (
     <div ref={pageRef} className="relative overflow-x-hidden">
 
-      {/* ── HERO ──────────────────────────────────────────── */}
       <section className="relative min-h-[92vh] flex items-center overflow-hidden bg-white">
         <div className="w-full max-w-[1200px] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center">
           {/* Left */}
@@ -129,7 +121,6 @@ export default function Home() {
             </motion.div>
           </motion.div>
 
-          {/* Right — 3D blocks with parallax */}
           <div className="w-full md:w-1/2 h-[480px] relative hidden md:block">
             <motion.div style={{ y: cube1Y }} className="absolute top-[8%] right-[28%] w-40 h-40">
               <div className="w-full h-full bg-gradient-to-tr from-yellow-400 via-orange-400 to-pink-500 shadow-2xl -rotate-6 skew-x-6" />
@@ -143,7 +134,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Scroll indicator */}
         <motion.div
           className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-[var(--fg-muted)] text-[10px] tracking-[0.2em] uppercase font-bold"
           animate={{ y: [0, 7, 0] }}
@@ -156,10 +146,8 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* ── MARQUEE ───────────────────────────────────────── */}
       <Marquee />
 
-      {/* ── STATS ─────────────────────────────────────────── */}
       <section className="py-16 border-y border-[var(--border)] bg-[var(--bg)]">
         <div className="max-w-[1200px] mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-10">
           {stats.map((s, i) => (
@@ -173,7 +161,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── WHAT'S NEW ────────────────────────────────────── */}
       <section className="py-20 bg-[var(--bg)]">
         <div className="max-w-[1200px] mx-auto px-6 md:px-12">
           <FadeIn className="mb-12">
@@ -188,7 +175,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── INNOVATION ────────────────────────────────────── */}
       <section className="py-24 bg-[var(--bg-2)]">
         <div className="max-w-[1200px] mx-auto px-6 md:px-12 flex flex-col md:flex-row gap-16 items-center">
           {/* <ParallaxY range={[40, -30]}> */}
@@ -215,7 +201,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── DARK CTA ──────────────────────────────────────── */}
       <section className="py-28 bg-black relative overflow-hidden">
 
         <div className="absolute inset-0 pointer-events-none">

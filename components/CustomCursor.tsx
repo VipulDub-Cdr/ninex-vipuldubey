@@ -68,13 +68,11 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Dot — snaps instantly */}
       <div
         ref={dotRef}
         className="fixed top-0 left-0 z-[99999] pointer-events-none rounded-full bg-black"
         style={{ width: 8, height: 8, willChange: "transform" }}
       />
-      {/* Ring — lags behind */}
       <div
         ref={ringRef}
         className="fixed top-0 left-0 z-[99998] pointer-events-none rounded-full border-2 border-black dark:border-black"

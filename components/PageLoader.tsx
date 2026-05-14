@@ -55,7 +55,6 @@ export default function PageLoader() {
           style={{ backgroundColor: "var(--bg)" }}
           exit={{ opacity: 0, transition: { duration: 0.3, delay: 0.1 } }}
         >
-          {/* Expanding circle reveal — fills with the page bg going out */}
           <motion.div
             className="absolute rounded-full pointer-events-none"
             style={{ backgroundColor: "black" }}
@@ -68,7 +67,6 @@ export default function PageLoader() {
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
           />
 
-          {/* Counter & bar */}
           <motion.div
             className="relative z-10 flex flex-col items-center select-none"
             animate={{ opacity: phase === "expanding" ? 0 : 1 }}

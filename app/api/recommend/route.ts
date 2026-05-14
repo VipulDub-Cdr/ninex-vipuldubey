@@ -9,8 +9,6 @@ export async function POST(req: Request) {
     if (!answers || !Array.isArray(answers)) {
       return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
     }
-
-    // Send only id+name+category to reduce token usage (~80% smaller than full catalog)
     const catalogSummary = awsCatalog.map((s) => ({
       id: s.id,
       name: s.name,
